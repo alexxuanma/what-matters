@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="闪记四象限" />
+  <meta name="apple-mobile-web-app-title" content="what matters" />
   <meta name="theme-color" content="#FAF6F0" />
-  <title>闪记备忘 · 暖光四象限 V12</title>
+  <title>what matters</title>
   <style>
     :root {
       /* 暖纸与阳光质感配色 */
@@ -1037,6 +1037,20 @@
       flex-shrink: 0;
     }
     .toast-undo:hover { background: #D96B43; }
+
+    /* 左下角开发者署名 */
+    .dev-credit {
+      position: fixed;
+      left: 14px;
+      bottom: calc(env(safe-area-inset-bottom) + 10px);
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.78;
+      letter-spacing: 0.2px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+    }
   </style>
 </head>
 <body>
@@ -1044,7 +1058,7 @@
     <div class="brand">
       <div class="brand-icon">✦</div>
       <div class="brand-text">
-        <h1>闪记四象限</h1>
+        <h1>what matters</h1>
         <span class="today-tag" id="todayTag"></span>
       </div>
     </div>
@@ -1172,6 +1186,8 @@
       </div>
     </div>
   </div>
+
+  <div class="dev-credit">开发者：alex.xuan.ma</div>
 
   <div class="toast" id="toast"></div>
 
@@ -2117,7 +2133,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `闪记四象限备份_${formatDate(getTodayDate())}.json`;
+      a.download = `what-matters备份_${formatDate(getTodayDate())}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
