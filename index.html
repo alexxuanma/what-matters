@@ -6,6 +6,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="what matters" />
+  <link rel="manifest" href="./manifest.json?v=3" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon.png?v=3" />
+  <link rel="icon" type="image/png" href="./icon.png?v=3" />
   <meta name="theme-color" content="#FAF6F0" />
   <title>what matters</title>
   <style>
@@ -56,19 +61,32 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
+      height: 100%;
+    }
+
+    body {
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       background-color: var(--bg);
       background-image:
         radial-gradient(ellipse 80% 45% at 15% -5%, var(--bg-glow-1), transparent 60%),
         radial-gradient(ellipse 70% 40% at 90% 0%, var(--bg-glow-2), transparent 55%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
-      padding: calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 44px);
-      max-width: 860px;
+      padding: calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px);
+      max-width: 880px;
       margin-inline: auto;
       -webkit-font-smoothing: antialiased;
+    }
+    body.list-page {
+      height: auto;
+      min-height: 100dvh;
+      overflow-y: auto;
+      padding-bottom: calc(env(safe-area-inset-bottom) + 64px);
     }
 
     /* ================= 顶部导航栏 ================= */
@@ -76,38 +94,40 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      gap: 10px;
+      margin-bottom: 8px;
+      gap: 8px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #E88B5A, #D9533F);
       color: #FFFDF9;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      box-shadow: 0 4px 12px rgba(217, 83, 63, 0.28);
+      font-size: 14px;
+      box-shadow: 0 3px 10px rgba(217, 83, 63, 0.26);
       flex-shrink: 0;
     }
-    .brand-text { display: flex; flex-direction: column; gap: 1px; }
+    .brand-text { display: flex; flex-direction: column; gap: 0; }
     h1 {
-      font-size: 19px;
+      font-size: 17px;
       margin: 0;
       font-weight: 700;
       letter-spacing: -0.3px;
       color: var(--text);
+      line-height: 1.2;
     }
     .today-tag {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       font-weight: 500;
     }
@@ -181,8 +201,9 @@
       border: 1px solid #F2D3A0;
       color: #8C530D;
       border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
       font-size: 12.5px;
       box-shadow: var(--shadow-sm);
     }
@@ -213,14 +234,13 @@
     .input-box {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 15px 16px 13px;
+      border-radius: 16px;
+      padding: 13px 14px 11px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin-top: 16px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow-md);
+      gap: 10px;
+      margin: 0 0 12px;
+      box-shadow: var(--shadow-sm);
       transition: border-color 0.2s, box-shadow 0.2s;
       cursor: text;
     }
@@ -354,11 +374,12 @@
     /* 坐标方位提示（强化右侧核心重要区） */
     .axis-bar {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
       align-items: center;
-      font-size: 11.5px;
-      padding: 0 4px 8px;
+      font-size: 11px;
+      padding: 0 4px 6px;
+      flex-shrink: 0;
     }
     .axis-left {
       color: #A59789;
@@ -375,17 +396,31 @@
     .axis-right-pill {
       background: linear-gradient(135deg, #FDE2DC, #FCECD0);
       border: 1px solid #F3C4B8;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
     }
     .axis-bar.hidden { display: none; }
 
-    /* ================= 四象限网格 ================= */
+    /* ================= 四象限主容器（撑满单屏 + 居中悬浮 + 号） ================= */
+    .matrix-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    body.list-page .matrix-wrap {
+      flex: none;
+    }
+
     /* 四宫格坐标：左上=紧急不重要(q3) | 右上=第一象限·重要且紧急(q1) | 左下=不重要不紧急(q4) | 右下=重要不紧急(q2) */
     .matrix {
+      flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
       gap: 12px;
       align-items: stretch;
     }
@@ -393,18 +428,70 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      flex: none;
     }
     .matrix.list-mode .quadrant.q1 { order: 1; }
     .matrix.list-mode .quadrant.q2 { order: 2; }
     .matrix.list-mode .quadrant.q3 { order: 3; }
     .matrix.list-mode .quadrant.q4 { order: 4; }
 
+    /* 四象限正中间的 + 号按钮 */
+    .center-add-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 4px solid var(--bg);
+      background: linear-gradient(135deg, #E88B5A, #D94532);
+      color: #FFFDF9;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 30;
+      box-shadow: 0 8px 22px rgba(217, 69, 50, 0.36);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
+      padding: 0;
+    }
+    .center-add-btn:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 12px 28px rgba(217, 69, 50, 0.46);
+    }
+    .center-add-btn:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+    .center-add-btn span {
+      display: block;
+      margin-top: -2px;
+    }
+    body.list-page .center-add-btn {
+      position: fixed;
+      top: auto;
+      left: auto;
+      right: 18px;
+      bottom: calc(env(safe-area-inset-bottom) + 46px);
+      transform: none;
+    }
+    body.list-page .center-add-btn:hover {
+      transform: scale(1.07);
+    }
+    body.list-page .center-add-btn:active {
+      transform: scale(0.94);
+    }
+
     .quadrant {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 11px 10px 6px 11px;
-      height: 242px;
+      height: 100%;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -412,6 +499,11 @@
       overflow: hidden;
       transition: box-shadow 0.2s, transform 0.2s;
     }
+    /* 给下方两象限靠近中心 + 号的内角留出呼吸空间，避免标题/角标被遮挡 */
+    .matrix:not(.list-mode) .quadrant.q4 .q-header { padding-right: 22px; }
+    .matrix:not(.list-mode) .quadrant.q2 .q-header { padding-left: 22px; }
+    .matrix:not(.list-mode) .quadrant.q1 .q-body,
+    .matrix:not(.list-mode) .quadrant.q3 .q-body { padding-bottom: 24px; }
     .matrix.list-mode .quadrant {
       height: auto;
       min-height: auto;
@@ -781,12 +873,17 @@
 
     @media (max-width: 520px) {
       body { padding-inline: 10px; }
+      .header-tools { gap: 4px; }
+      .tool-btn { padding: 6px 8px; font-size: 11.5px; }
       .matrix, .axis-bar { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .quadrant { padding: 9px 7px 5px 8px; height: 214px; border-radius: 15px; }
+      .quadrant { padding: 9px 7px 5px 8px; border-radius: 15px; }
       .card { padding: 6px 6px 6px 7px; border-radius: 10px; }
       .title { font-size: 12.5px; }
       .q-title { font-size: 12px; }
       .badge { font-size: 9.5px; padding: 1.5px 5px; }
+      .center-add-btn { width: 48px; height: 48px; font-size: 27px; border-width: 3.5px; }
+      .matrix:not(.list-mode) .quadrant.q4 .q-header { padding-right: 18px; }
+      .matrix:not(.list-mode) .quadrant.q2 .q-header { padding-left: 18px; }
     }
 
     /* ================= 已完成区域 ================= */
@@ -1038,19 +1135,40 @@
     }
     .toast-undo:hover { background: #D96B43; }
 
-    /* 左下角开发者署名 */
+    /* 底部极简信息栏（左下角开发者署名 + 右下角已完成入口） */
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding: 0 2px;
+      flex-shrink: 0;
+      gap: 10px;
+    }
     .dev-credit {
-      position: fixed;
-      left: 14px;
-      bottom: calc(env(safe-area-inset-bottom) + 10px);
       font-size: 11px;
       color: var(--muted);
-      opacity: 0.78;
+      opacity: 0.82;
       letter-spacing: 0.2px;
-      pointer-events: none;
       user-select: none;
-      z-index: 10;
     }
+    .done-pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
+    }
+    .done-pill-btn:hover { background: var(--card-hover); color: var(--text); border-color: var(--border-strong); }
+    .done-pill-btn.empty { opacity: 0.55; }
   </style>
 </head>
 <body>
@@ -1089,31 +1207,58 @@
     <span class="axis-right"><span class="axis-right-pill">★ 核心重要区 · 优先聚焦</span></span>
   </div>
 
-  <div class="matrix" id="matrix"></div>
+  <div class="matrix-wrap">
+    <div class="matrix" id="matrix"></div>
+    <button class="center-add-btn" id="centerAddBtn" onclick="openInputModal()" title="新建待办" aria-label="新建待办"><span>+</span></button>
+  </div>
 
-  <!-- 极速输入框（位于四象限下方） -->
-  <div class="input-box" onclick="document.getElementById('memoInput').focus()">
-    <textarea id="memoInput" placeholder="想到什么就写下来，如：每周三开组会 / 每月15号还信用卡 / 3天后交水电费…"></textarea>
-    <div class="input-footer">
-      <div class="preview-pill" id="previewPill">3天内自动判定「紧急」· 回车默认普通</div>
-      <div class="action-btns">
-        <button class="btn-mic" id="micBtn" onclick="event.stopPropagation(); toggleVoiceInput()" title="语音输入">🎤</button>
-        <button class="btn-normal" onclick="event.stopPropagation(); addMemo(false)">普通 ↵</button>
-        <button class="btn-important" onclick="event.stopPropagation(); addMemo(true)">★ 重要</button>
+  <div class="bottom-bar">
+    <div class="dev-credit">开发者：alex.xuan.ma</div>
+    <button class="done-pill-btn empty" id="doneEntryBtn" onclick="openDoneModal()">✓ 已完成 (0)</button>
+  </div>
+
+  <!-- 新建待办弹窗（点击正中间 + 号弹出） -->
+  <div class="modal-mask" id="inputMask" onclick="if(event.target===this) closeInputModal()">
+    <div class="modal" style="max-width:460px">
+      <div class="modal-head">
+        <h3 class="modal-title">✦ 新建待办</h3>
+        <button class="modal-close" onclick="closeInputModal()">×</button>
+      </div>
+      <div class="modal-body" style="padding-bottom:12px;">
+        <div class="input-box" onclick="document.getElementById('memoInput').focus()">
+          <textarea id="memoInput" placeholder="想到什么就写下来，如：每周三开组会 / 每月15号还信用卡 / 3天后交水电费…"></textarea>
+          <div class="input-footer">
+            <div class="preview-pill" id="previewPill">3天内自动判定「紧急」· 回车默认普通</div>
+            <div class="action-btns">
+              <button class="btn-mic" id="micBtn" onclick="event.stopPropagation(); toggleVoiceInput()" title="语音输入">🎤</button>
+              <button class="btn-normal" onclick="event.stopPropagation(); addMemo(false)">普通 ↵</button>
+              <button class="btn-important" onclick="event.stopPropagation(); addMemo(true)">★ 重要</button>
+            </div>
+          </div>
+        </div>
+        <div class="samples" style="margin-bottom:4px;">
+          <span class="sample-chip" onclick="fillSample('明天晚上8点前发项目周报')">明天晚上8点前发项目周报</span>
+          <span class="sample-chip" onclick="fillSample('下个月去洗牙')">下个月去洗牙</span>
+          <span class="sample-chip" onclick="fillSample('3天后交水电费')">3天后交水电费</span>
+          <span class="sample-chip" onclick="fillSample('每周三上午10点开组会')">每周三上午10点开组会</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="samples">
-    <span class="sample-chip" onclick="fillSample('明天晚上8点前发项目周报')">明天晚上8点前发项目周报</span>
-    <span class="sample-chip" onclick="fillSample('下个月去洗牙')">下个月去洗牙</span>
-    <span class="sample-chip" onclick="fillSample('3天后交水电费')">3天后交水电费</span>
-    <span class="sample-chip" onclick="fillSample('每周三上午10点开组会')">每周三上午10点开组会</span>
-  </div>
-  <div id="doneContainer"></div>
-
-  <div class="rule-tip">
-    紧急红线：≤ 3 天自动归入「紧急」 · 象限内可独立上下滑动 · 点击卡片展开日期与操作
+  <!-- 已完成事项弹窗 -->
+  <div class="modal-mask" id="doneMask" onclick="if(event.target===this) closeDoneModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="doneModalTitle">✓ 已完成</h3>
+        <button class="modal-close" onclick="closeDoneModal()">×</button>
+      </div>
+      <div class="modal-body" id="doneModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn-danger" id="clearDoneModalBtn" onclick="askClearDone()" style="margin-right:auto">清空已完成</button>
+        <button class="btn-secondary" onclick="closeDoneModal()">关闭</button>
+      </div>
+    </div>
   </div>
 
   <!-- 确认弹窗 -->
@@ -1187,8 +1332,6 @@
     </div>
   </div>
 
-  <div class="dev-credit">开发者：alex.xuan.ma</div>
-
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1210,7 +1353,6 @@
     const inputEl = document.getElementById("memoInput");
     const previewEl = document.getElementById("previewPill");
     const matrixEl = document.getElementById("matrix");
-    const doneEl = document.getElementById("doneContainer");
     const weekdaysCN = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
     if (navigator.storage && navigator.storage.persist) {
@@ -1302,6 +1444,9 @@
       if (document.getElementById("trashMask").classList.contains("open")) {
         renderTrashModal();
       }
+      if (document.getElementById("doneMask").classList.contains("open")) {
+        renderDoneModal();
+      }
       updateUndoBtn();
       showToast(`已撤回「${snap.label}」 ↩`);
     }
@@ -1318,17 +1463,44 @@
       t._timer = setTimeout(() => t.classList.remove("show"), withUndo ? 3600 : 2200);
     }
 
-    function focusInput() {
-      setTimeout(() => inputEl.focus({ preventScroll: true }), 60);
+    function openInputModal() {
+      document.getElementById("inputMask").classList.add("open");
+      setTimeout(() => inputEl.focus(), 60);
     }
 
-    window.addEventListener("DOMContentLoaded", focusInput);
-    window.addEventListener("pageshow", focusInput);
+    function closeInputModal() {
+      if (isRecording && recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      document.getElementById("inputMask").classList.remove("open");
+    }
+
+    function openDoneModal() {
+      renderDoneModal();
+      document.getElementById("doneMask").classList.add("open");
+    }
+
+    function closeDoneModal() {
+      document.getElementById("doneMask").classList.remove("open");
+    }
+
+    function renderDoneModal() {
+      const done = store.tasks.filter(t => t.done);
+      document.getElementById("doneModalTitle").textContent = `✓ 已完成 (${done.length})`;
+      const clearBtn = document.getElementById("clearDoneModalBtn");
+      clearBtn.style.display = done.length ? "inline-block" : "none";
+      const body = document.getElementById("doneModalBody");
+      if (!done.length) {
+        body.innerHTML = `<div style="text-align:center;color:var(--muted);padding:28px 0;">暂无已完成事项</div>`;
+        return;
+      }
+      body.innerHTML = `<div class="done-section" style="margin-top:0;padding:0;border:none;box-shadow:none;background:transparent;"><div class="done-list">${done.map(t => cardHtml(t, "q4")).join("")}</div></div>`;
+    }
+
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) {
         purgeExpiredTrash();
         render();
-        focusInput();
       }
     });
 
@@ -1347,6 +1519,7 @@
 
     function applyViewMode() {
       const isList = viewMode === "list";
+      document.body.classList.toggle("list-page", isList);
       matrixEl.classList.toggle("list-mode", isList);
       document.getElementById("axisBar").classList.toggle("hidden", isList);
       document.getElementById("btnGrid").classList.toggle("active", !isList);
@@ -1756,13 +1929,14 @@
 
       inputEl.value = "";
       previewEl.className = "preview-pill";
-      previewEl.textContent = isImportant ? "★ 已滑入「重要」象限" : "已滑入「普通」象限";
+      previewEl.textContent = "3天内自动判定「紧急」· 回车默认普通";
+      closeInputModal();
       save();
 
       const el = document.querySelector(`[data-id="${newId}"]`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
       lastAddedId = null;
-      inputEl.focus({ preventScroll: true });
+      showToast(isImportant ? "★ 已加入重要象限" : "已加入待办 ✓", true);
     }
 
     function toggleImportant(id) {
@@ -2255,16 +2429,13 @@
         </section>`;
       }).join("");
 
-      if (done.length) {
-        doneEl.innerHTML = `<div class="done-section">
-          <div class="done-header">
-            <span>已完成 (${done.length})</span>
-            <button class="clear-btn" onclick="askClearDone()">清空已完成</button>
-          </div>
-          <div class="done-list">${done.map(t => cardHtml(t, "q4")).join("")}</div>
-        </div>`;
-      } else {
-        doneEl.innerHTML = "";
+      const doneBtn = document.getElementById("doneEntryBtn");
+      if (doneBtn) {
+        doneBtn.textContent = `✓ 已完成 (${done.length})`;
+        doneBtn.classList.toggle("empty", done.length === 0);
+      }
+      if (document.getElementById("doneMask").classList.contains("open")) {
+        renderDoneModal();
       }
       requestAnimationFrame(updateQuadrantFades);
     }
@@ -2314,8 +2485,16 @@
       }
     });
 
-    // 电脑端支持 Ctrl+Z / Cmd+Z 快捷撤回（未在输入框打字时触发）
+    // 电脑端支持 Ctrl+Z / Cmd+Z 快捷撤回，以及 Escape 关闭弹窗
     document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (document.getElementById("confirmMask").classList.contains("open")) closeConfirm();
+        else if (document.getElementById("inputMask").classList.contains("open")) closeInputModal();
+        else if (document.getElementById("doneMask").classList.contains("open")) closeDoneModal();
+        else if (document.getElementById("trashMask").classList.contains("open")) closeTrashModal();
+        else if (document.getElementById("backupMask").classList.contains("open")) closeBackupModal();
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
         const tag = document.activeElement?.tagName;
         if (tag !== "TEXTAREA" && tag !== "INPUT") {
